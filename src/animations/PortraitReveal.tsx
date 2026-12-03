@@ -137,9 +137,9 @@ export const PortraitReveal: React.FC<PortraitRevealProps> = ({ content }) => {
     <section
       ref={sectionRef}
       id="portrait"
-      className="relative w-full py-24 md:py-36 bg-[#08090B] text-white border-t border-[#292D33] overflow-hidden"
+      className="relative w-full py-20 sm:py-24 md:py-36 bg-[#08090B] text-white border-t border-[#292D33] overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Portrait Composition Column (7 cols) */}
@@ -267,7 +267,7 @@ export const PortraitReveal: React.FC<PortraitRevealProps> = ({ content }) => {
                 {content?.note || "B.Tech in Electrical and Electronics Engineering at College of Engineering Vadakara (CEV). Focused on where software systems meet tangible hardware."}
               </p>
 
-              <div className="pt-4 flex items-center gap-6 font-mono text-xs text-[#9299A3]">
+              <div className="pt-4 flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs text-[#9299A3]">
                 <div>
                   <span className="text-white block font-semibold text-sm">College</span>
                   <span>CE Vadakara</span>

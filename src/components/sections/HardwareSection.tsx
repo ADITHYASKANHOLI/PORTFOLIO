@@ -3,7 +3,7 @@ import { HardwareContent, HardwarePanel } from '@/types';
 import AccordionGallery, { AccordionGalleryItem } from '@/components/AccordionGallery';
 import { INITIAL_SITE_CONTENT } from '@/lib/data/initialData';
 import { Cpu, Radio, Layers } from 'lucide-react';
-import TechText from '@/components/TechText';
+import { ResponsiveHeading } from '@/components/ResponsiveHeading';
 
 interface HardwareSectionProps {
   content: HardwareContent;
@@ -41,35 +41,18 @@ export const HardwareSection: React.FC<HardwareSectionProps> = ({ content }) => 
   return (
     <section
       id="hardware"
-      className="relative w-full py-28 md:py-36 bg-[#08090B] text-white border-t border-[#292D33] overflow-hidden"
+      className="relative w-full py-20 sm:py-28 md:py-36 bg-[#08090B] text-white border-t border-[#292D33] overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-16">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16 pb-8 border-b border-[#292D33]">
+        <div className="max-w-3xl mb-12 sm:mb-16 pb-8 border-b border-[#292D33]">
           <div className="flex items-center gap-2 font-mono text-xs text-[#D7DCE2] uppercase tracking-technical mb-2 font-medium">
-            <Cpu className="w-3.5 h-3.5 text-white" />
+            <Cpu className="w-3.5 h-3.5 text-white shrink-0" />
             <span>Interactive Exhibition</span>
           </div>
 
-          <h2 className="relative w-full max-w-xl">
-            <span className="sr-only">{headline}</span>
-            <div className="w-full h-14 sm:h-20">
-              <TechText
-                text={headline}
-                fontSize={56}
-                fontWeight={700}
-                fontFamily='"Space Grotesk", sans-serif'
-                color="#FFFFFF"
-                accentColor="#D7DCE2"
-                align="left"
-                reach={130}
-                labels={false}
-                clickKick={true}
-                className="w-full h-full"
-              />
-            </div>
-          </h2>
+          <ResponsiveHeading text={headline} fontSize={56} maxWidthClass="max-w-xl" />
 
           <p className="font-sans text-[#9299A3] text-base sm:text-lg mt-3 font-light leading-relaxed">
             {subheading}
@@ -102,20 +85,20 @@ export const HardwareSection: React.FC<HardwareSectionProps> = ({ content }) => 
         </div>
 
         {/* Exhibition Telemetry Strip */}
-        <div className="mt-16 pt-8 border-t border-[#292D33] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-[#9299A3]">
-          <div className="flex items-center gap-4">
+        <div className="mt-12 sm:mt-16 pt-8 border-t border-[#292D33] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-[#9299A3]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <span className="flex items-center gap-1.5 text-[#D7DCE2]">
-              <Layers className="w-3.5 h-3.5 text-white" />
+              <Layers className="w-3.5 h-3.5 text-white shrink-0" />
               <span>EXPLORATION CATEGORIES:</span>
             </span>
             <span className="text-white/90">ESP32</span>
-            <span className="text-[#292D33]">•</span>
+            <span className="text-[#292D33]" aria-hidden="true">•</span>
             <span className="text-white/90">Servo Motors</span>
-            <span className="text-[#292D33]">•</span>
+            <span className="text-[#292D33]" aria-hidden="true">•</span>
             <span className="text-white/90">Sensors</span>
-            <span className="text-[#292D33]">•</span>
+            <span className="text-[#292D33]" aria-hidden="true">•</span>
             <span className="text-white/90">Embedded Systems</span>
-            <span className="text-[#292D33]">•</span>
+            <span className="text-[#292D33]" aria-hidden="true">•</span>
             <span className="text-white/90">Electronics</span>
           </div>
 

@@ -22,6 +22,34 @@
   position: sticky;
 }
 
+.scroll-stack__inner--flat {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.scroll-stack__slot--flat {
+  position: static;
+  margin-bottom: 0;
+}
+
+.scroll-stack--flat .scroll-stack-card {
+  min-height: 0;
+  transform: none !important;
+  filter: none !important;
+  will-change: auto;
+}
+
+.scroll-stack--flat .scroll-stack-card__shade {
+  display: none;
+}
+
+@media (max-width: 1023px), (max-height: 680px) {
+  .scroll-stack-card {
+    min-height: 0;
+  }
+}
+
 .scroll-stack-card {
   position: relative;
   box-sizing: border-box;

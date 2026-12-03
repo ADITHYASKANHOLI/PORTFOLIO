@@ -2,6 +2,12 @@ import { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { gsap, ScrollTrigger, prefersReducedMotion } from './gsapSetup';
 
+let activeLenis: Lenis | null = null;
+
+export function getActiveLenis(): Lenis | null {
+  return activeLenis;
+}
+
 export function useSmoothScroll(enabled: boolean = true) {
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -22,6 +28,7 @@ export function useSmoothScroll(enabled: boolean = true) {
     });
 
     lenisRef.current = lenis;
+    activeLenis = lenis;
 
     // Synchronize Lenis scroll with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
@@ -35,6 +42,9 @@ export function useSmoothScroll(enabled: boolean = true) {
 
     return () => {
       gsap.ticker.remove(tickerCallback);
+      if (activeLenis === lenis) {
+        activeLenis = null;
+      }
       lenis.destroy();
       lenisRef.current = null;
     };

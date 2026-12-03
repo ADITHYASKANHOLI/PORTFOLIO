@@ -11,9 +11,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ content }) => {
   return (
     <section
       id="about"
-      className="relative w-full py-28 md:py-40 bg-[#F3F4F5] text-[#08090B] border-t border-[#D7DCE2] overflow-hidden"
+      className="relative w-full py-20 sm:py-28 md:py-40 bg-[#F3F4F5] text-[#08090B] border-t border-[#D7DCE2] overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-16">
         
         {/* Editorial Section Header */}
         <div className="flex items-center gap-3 mb-8">

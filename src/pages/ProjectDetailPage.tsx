@@ -82,9 +82,9 @@ export const ProjectDetailPage: React.FC = () => {
     <div className="min-h-screen bg-[#08090B] text-white flex flex-col">
       <Navbar />
 
-      <main className="flex-1 pt-32 pb-24 px-6 md:px-12 lg:px-20 max-w-5xl mx-auto w-full">
+      <main className="flex-1 pt-24 sm:pt-32 pb-16 sm:pb-24 px-4 sm:px-6 md:px-12 lg:px-20 max-w-5xl mx-auto w-full">
         {/* Navigation Breadcrumb */}
-        <div className="mb-10">
+        <div className="mb-8 sm:mb-10">
           <LiquidActionLink
             to="/#projects"
             variant="clear"
@@ -92,7 +92,7 @@ export const ProjectDetailPage: React.FC = () => {
             intensity={4}
             thickness={1}
             icon={<ArrowLeft className="w-3.5 h-3.5" />}
-            className="font-mono text-xs text-[#D7DCE2] hover:text-white uppercase tracking-technical"
+            className="min-h-[44px] sm:min-h-[36px] font-mono text-xs text-[#D7DCE2] hover:text-white uppercase tracking-technical"
           >
             Back to Projects Archive
           </LiquidActionLink>

@@ -4,7 +4,7 @@ import MorphSlider, { MorphSliderRef, MorphSliderItem } from '@/components/Morph
 import { INITIAL_SITE_CONTENT } from '@/lib/data/initialData';
 import { LiquidActionButton, LiquidGlassPanel } from '@/components/ui';
 import { Users, ChevronLeft, ChevronRight, Sparkles, BookOpen, Wrench, Share2, ExternalLink } from 'lucide-react';
-import TechText from '@/components/TechText';
+import { ResponsiveHeading } from '@/components/ResponsiveHeading';
 
 interface TeachingSectionProps {
   content: TeachingContent;
@@ -72,41 +72,25 @@ export const TeachingSection: React.FC<TeachingSectionProps> = ({ content }) => 
   return (
     <section
       id="teaching"
-      className="relative w-full py-28 md:py-36 bg-[#08090B] text-white border-t border-[#292D33] overflow-hidden"
+      className="relative w-full py-20 sm:py-28 md:py-36 bg-[#08090B] text-white border-t border-[#292D33] overflow-x-clip"
     >
       {/* Background radial atmosphere */}
-      <div
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-white/[0.02] rounded-full blur-[140px] pointer-events-none"
-        aria-hidden="true"
-      />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-white/[0.02] rounded-full blur-[140px]"
+        />
+      </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-16 relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-14 pb-8 border-b border-[#292D33]">
+        <div className="max-w-3xl mb-10 sm:mb-14 pb-8 border-b border-[#292D33]">
           <div className="flex items-center gap-2 font-mono text-xs text-[#D7DCE2] uppercase tracking-technical mb-2 font-medium">
-            <Users className="w-3.5 h-3.5 text-white" />
+            <Users className="w-3.5 h-3.5 text-white shrink-0" />
             <span>04 // Pedagogical Practice &amp; Community</span>
           </div>
 
-          <h2 className="relative w-full max-w-2xl mb-4">
-            <span className="sr-only">{headline}</span>
-            <div className="w-full h-14 sm:h-20">
-              <TechText
-                text={headline}
-                fontSize={48}
-                fontWeight={700}
-                fontFamily='"Space Grotesk", sans-serif'
-                color="#FFFFFF"
-                accentColor="#D7DCE2"
-                align="left"
-                reach={130}
-                labels={false}
-                clickKick={true}
-                className="w-full h-full"
-              />
-            </div>
-          </h2>
+          <ResponsiveHeading text={headline} fontSize={48} className="mb-4" />
 
           <p className="font-sans text-base sm:text-lg text-[#9299A3] font-light leading-relaxed">
             {description}
@@ -114,7 +98,7 @@ export const TeachingSection: React.FC<TeachingSectionProps> = ({ content }) => 
         </div>
 
         {/* Numbered Category Selector Tabs (01, 02, 03, 04) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8 sm:mb-10">
           {cards.map((card, idx) => {
             const isSelected = idx === activeIndex;
             return (
@@ -122,7 +106,7 @@ export const TeachingSection: React.FC<TeachingSectionProps> = ({ content }) => 
                 key={card.id || idx}
                 type="button"
                 onClick={() => handleSelectCard(idx)}
-                className={`group relative text-left p-4 rounded-xl border transition-all duration-300 ${
+                className={`group relative text-left p-3 sm:p-4 min-h-[44px] rounded-xl border transition-all duration-300 ${
                   isSelected
                     ? 'bg-[#12151A] border-[#D7DCE2] shadow-[0_4px_20px_rgba(0,0,0,0.5)]'
                     : 'bg-[#12151A]/40 border-[#292D33] hover:border-[#9299A3]/60 hover:bg-[#12151A]/80'
@@ -196,15 +180,15 @@ export const TeachingSection: React.FC<TeachingSectionProps> = ({ content }) => 
               />
 
               {/* In-canvas corner label */}
-              <div className="absolute top-4 left-4 z-10 pointer-events-none">
-                <span className="font-mono text-[11px] uppercase tracking-technical px-3 py-1 rounded-md bg-[#08090B]/80 text-[#D7DCE2] border border-[#292D33] backdrop-blur-md">
+              <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 pointer-events-none">
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-technical px-2 sm:px-3 py-1 rounded-md bg-[#08090B]/80 text-[#D7DCE2] border border-[#292D33] backdrop-blur-md">
                   WEBGL DISPLACEMENT // MELT
                 </span>
               </div>
 
               {/* In-canvas index counter */}
-              <div className="absolute top-4 right-4 z-10 pointer-events-none">
-                <span className="font-mono text-xs font-bold text-white px-3 py-1 rounded-md bg-[#08090B]/80 border border-[#292D33] backdrop-blur-md">
+              <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 pointer-events-none">
+                <span className="font-mono text-[11px] sm:text-xs font-bold text-white px-2 sm:px-3 py-1 rounded-md bg-[#08090B]/80 border border-[#292D33] backdrop-blur-md">
                   0{activeIndex + 1} / 0{cards.length}
                 </span>
               </div>
@@ -219,7 +203,7 @@ export const TeachingSection: React.FC<TeachingSectionProps> = ({ content }) => 
               thickness={1.2}
               radius="16px"
               padding="0"
-              className="p-8 sm:p-10 flex-1 flex flex-col justify-between border border-[#292D33] bg-[#12151A]/95 shadow-[0_12px_40px_rgba(0,0,0,0.4)]"
+              className="p-5 sm:p-8 lg:p-10 flex-1 flex flex-col justify-between border border-[#292D33] bg-[#12151A]/95 shadow-[0_12px_40px_rgba(0,0,0,0.4)]"
             >
               <div className="space-y-6">
                 
@@ -302,19 +286,23 @@ export const TeachingSection: React.FC<TeachingSectionProps> = ({ content }) => 
               <div className="pt-8 mt-6 border-t border-[#292D33] flex items-center justify-between">
                 
                 {/* Step Indicators */}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1">
                   {cards.map((_, i) => (
                     <button
                       key={i}
                       type="button"
                       onClick={() => handleSelectCard(i)}
                       aria-label={`Go to teaching card 0${i + 1}`}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${
-                        i === activeIndex
-                          ? 'w-8 bg-white shadow-[0_0_6px_rgba(255,255,255,0.8)]'
-                          : 'w-2 bg-[#9299A3]/40 hover:bg-[#D7DCE2]'
-                      }`}
-                    />
+                      className="min-h-[44px] min-w-[28px] flex items-center justify-center cursor-pointer"
+                    >
+                      <span
+                        className={`block h-1.5 rounded-full transition-all duration-300 ${
+                          i === activeIndex
+                            ? 'w-8 bg-white shadow-[0_0_6px_rgba(255,255,255,0.8)]'
+                            : 'w-2 bg-[#9299A3]/40 hover:bg-[#D7DCE2]'
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
 
@@ -328,7 +316,7 @@ export const TeachingSection: React.FC<TeachingSectionProps> = ({ content }) => 
                     thickness={1}
                     onClick={handlePrev}
                     aria-label="Previous card"
-                    className="w-10 h-10 p-0 flex items-center justify-center text-[#D7DCE2] hover:text-white"
+                    className="w-11 h-11 p-0 flex items-center justify-center text-[#D7DCE2] hover:text-white"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </LiquidActionButton>
@@ -341,7 +329,7 @@ export const TeachingSection: React.FC<TeachingSectionProps> = ({ content }) => 
                     thickness={1}
                     onClick={handleNext}
                     aria-label="Next card"
-                    className="w-10 h-10 p-0 flex items-center justify-center text-[#D7DCE2] hover:text-white"
+                    className="w-11 h-11 p-0 flex items-center justify-center text-[#D7DCE2] hover:text-white"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </LiquidActionButton>

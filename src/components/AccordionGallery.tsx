@@ -80,6 +80,19 @@ const AccordionGallery = ({
   const vertical = orientation === 'vertical';
   const count = items.length;
   const [active, setActive] = useState(Math.min(Math.max(defaultIndex, 0), count - 1));
+  const [isMobileStacked, setIsMobileStacked] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(max-width: 767px)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobileStacked(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const prefersReduced =
     typeof window !== 'undefined' && window.matchMedia
@@ -106,24 +119,24 @@ const AccordionGallery = ({
         const bar = barRefs.current[i];
         const text = textRefs.current[i];
 
-        const rot = isActive ? 0 : i < active ? tilt : -tilt;
-        const rotProp = vertical ? { rotateX: -rot } : { rotateY: rot };
+        const rot = isMobileStacked || isActive ? 0 : i < active ? tilt : -tilt;
+        const rotProp = isMobileStacked ? { rotateX: 0, rotateY: 0 } : vertical ? { rotateX: -rot } : { rotateY: rot };
 
-        tl.to(panel, { flexGrow: isActive ? grow : 1, ...rotProp, duration: dur, ease }, 0);
+        tl.to(panel, { flexGrow: isMobileStacked ? 0 : isActive ? grow : 1, ...rotProp, duration: dur, ease }, 0);
 
         if (media) {
           const drift = Math.max(-1.5, Math.min(1.5, active - i));
-          const shift = drift * parallax * mediaSize * 0.06;
+          const shift = isMobileStacked ? 0 : drift * parallax * mediaSize * 0.06;
           const gray = grayscale ? (isActive ? 0 : 1) : 0;
           tl.to(
             media,
             {
               xPercent: -50,
               yPercent: -50,
-              x: vertical ? 0 : isActive ? 0 : shift,
-              y: vertical ? (isActive ? 0 : shift) : 0,
+              x: vertical || isMobileStacked ? 0 : isActive ? 0 : shift,
+              y: vertical && !isMobileStacked ? (isActive ? 0 : shift) : 0,
               '--ag-gray': gray,
-              '--ag-dim': isActive ? 0 : 0.35,
+              '--ag-dim': isActive ? 0.15 : 0.45,
               duration: dur,
               ease
             },
@@ -149,6 +162,7 @@ const AccordionGallery = ({
       duration,
       ease,
       vertical,
+      isMobileStacked,
       tilt,
       parallax,
       grayscale,
@@ -223,7 +237,7 @@ const AccordionGallery = ({
   return (
     <div
       ref={rootRef}
-      className={`accordion-gallery${vertical ? 'accordion-gallery--vertical' : ''}${className ? ` ${className}` : ''}`}
+      className={`accordion-gallery${vertical ? ' accordion-gallery--vertical' : ''}${className ? ` ${className}` : ''}`}
       style={rootStyle}
       role="list"
       aria-label="Image accordion gallery"
@@ -237,7 +251,7 @@ const AccordionGallery = ({
             ref={(el: HTMLElement | null) => {
               panelRefs.current[i] = el;
             }}
-            className={`ag-panel${isActive ? 'ag-panel--active' : ''}`}
+            className={`ag-panel${isActive ? ' ag-panel--active' : ''}`}
             style={{ borderRadius: `${radius}px` }}
             href={item.link || undefined}
             onClick={e => handleClick(i, e)}
@@ -269,8 +283,13 @@ const AccordionGallery = ({
             </span>
 
             {/* Collapsed Numbering Tag */}
-            <span className="ag-panel__collapsed-tag font-mono text-[10px] text-white/60 tracking-wider">
-              {item.panelNumber || `0${i + 1}`}
+            <span className="ag-panel__collapsed-tag font-mono text-[10px] text-white/80 tracking-wider">
+              <span>{item.panelNumber || `0${i + 1}`}</span>
+              {!isActive && item.label && (
+                <span className="md:hidden ml-2 text-[#D7DCE2] font-sans font-medium tracking-normal">
+                  {item.label}
+                </span>
+              )}
             </span>
 
             {showLabels && (

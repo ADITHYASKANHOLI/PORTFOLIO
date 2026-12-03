@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Skill } from '@/types';
 import ScrollStack, { ScrollStackItem } from '@/components/ScrollStack';
-import TechText from '@/components/TechText';
+import { ResponsiveHeading } from '@/components/ResponsiveHeading';
 import {
   Code2,
   Database,
@@ -91,7 +91,6 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
         name.includes('workshop') ||
         name.includes('documentation')
       ) {
-        eList.sort();
         eList.push(skill);
       } else {
         tList.push(skill);
@@ -112,35 +111,18 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
   return (
     <section
       id="skills"
-      className="relative w-full py-28 md:py-36 bg-[#08090B] text-white border-t border-[#292D33] overflow-hidden"
+      className="relative w-full py-20 sm:py-28 md:py-36 bg-[#08090B] text-white border-t border-[#292D33] overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-16">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16 sm:mb-24 pb-8 border-b border-[#292D33]">
+        <div className="max-w-3xl mb-12 sm:mb-16 md:mb-24 pb-8 border-b border-[#292D33]">
           <div className="flex items-center gap-2 font-mono text-xs text-[#D7DCE2] uppercase tracking-technical mb-2 font-medium">
-            <Terminal className="w-3.5 h-3.5 text-white" />
+            <Terminal className="w-3.5 h-3.5 text-white shrink-0" />
             <span>Interactive Engineering Stack</span>
           </div>
 
-          <h2 className="relative w-full max-w-xl">
-            <span className="sr-only">What I Work With</span>
-            <div className="w-full h-14 sm:h-20">
-              <TechText
-                text="What I Work With"
-                fontSize={56}
-                fontWeight={700}
-                fontFamily='"Space Grotesk", sans-serif'
-                color="#FFFFFF"
-                accentColor="#D7DCE2"
-                align="left"
-                reach={130}
-                labels={false}
-                clickKick={true}
-                className="w-full h-full"
-              />
-            </div>
-          </h2>
+          <ResponsiveHeading text="What I Work With" fontSize={56} maxWidthClass="max-w-xl" />
 
           <p className="font-sans text-[#9299A3] text-base sm:text-lg mt-3 font-light leading-relaxed">
             Tools, technologies, and areas I'm exploring, learning, and building with.
@@ -171,7 +153,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
                 boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05)',
               }}
             >
-              <div className="flex flex-col justify-between h-full min-h-[19rem] sm:min-h-[20rem]">
+              <div className="flex flex-col justify-between h-full min-h-0 lg:min-h-[19rem]">
                 {/* Card Header */}
                 <div className="flex items-start justify-between border-b border-[#292D33] pb-5">
                   <div className="flex items-center gap-3">
@@ -236,7 +218,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
                 boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05)',
               }}
             >
-              <div className="flex flex-col justify-between h-full min-h-[19rem] sm:min-h-[20rem]">
+              <div className="flex flex-col justify-between h-full min-h-0 lg:min-h-[19rem]">
                 {/* Card Header */}
                 <div className="flex items-start justify-between border-b border-[#292D33] pb-5">
                   <div className="flex items-center gap-3">
@@ -301,7 +283,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
                 boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05)',
               }}
             >
-              <div className="flex flex-col justify-between h-full min-h-[19rem] sm:min-h-[20rem]">
+              <div className="flex flex-col justify-between h-full min-h-0 lg:min-h-[19rem]">
                 {/* Card Header */}
                 <div className="flex items-start justify-between border-b border-[#292D33] pb-5">
                   <div className="flex items-center gap-3">
@@ -366,7 +348,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
                 boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05)',
               }}
             >
-              <div className="flex flex-col justify-between h-full min-h-[19rem] sm:min-h-[20rem]">
+              <div className="flex flex-col justify-between h-full min-h-0 lg:min-h-[19rem]">
                 {/* Card Header */}
                 <div className="flex items-start justify-between border-b border-[#292D33] pb-5">
                   <div className="flex items-center gap-3">
@@ -431,7 +413,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
                 boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05)',
               }}
             >
-              <div className="flex flex-col justify-between h-full min-h-[19rem] sm:min-h-[20rem]">
+              <div className="flex flex-col justify-between h-full min-h-0 lg:min-h-[19rem]">
                 {/* Card Header */}
                 <div className="flex items-start justify-between border-b border-[#292D33] pb-5">
                   <div className="flex items-center gap-3">
@@ -493,13 +475,14 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
         </div>
 
         {/* Bottom Technical Note */}
-        <div className="mt-16 pt-8 border-t border-[#292D33] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-[#9299A3]">
+        <div className="mt-12 sm:mt-16 pt-8 border-t border-[#292D33] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-[#9299A3]">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-white" />
+            <span className="w-2 h-2 rounded-full bg-white shrink-0" />
             <span>LIVE DATABASE SYNCHRONIZED ARCHIVE</span>
           </div>
           <div>
-            <span>Scroll vertically to inspect layered stack ↑↓</span>
+            <span className="hidden lg:inline">Scroll vertically to inspect layered stack ↑↓</span>
+            <span className="lg:hidden">5 Technical &amp; Teaching Domains</span>
           </div>
         </div>
 

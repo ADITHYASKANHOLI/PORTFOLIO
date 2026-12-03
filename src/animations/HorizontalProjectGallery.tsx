@@ -1,20 +1,26 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { gsap, prefersReducedMotion } from './gsapSetup';
+import { gsap } from './gsapSetup';
 import { Project } from '@/types';
 import { ArrowUpRight, Github, ExternalLink, Filter, FolderGit2 } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
 import { LiquidActionButton, LiquidActionLink } from '@/components/ui';
-import TechText from '@/components/TechText';
+import { ResponsiveHeading } from '@/components/ResponsiveHeading';
 
 interface HorizontalProjectGalleryProps {
   projects: Project[];
 }
 
+const DESKTOP_PIN_QUERY = '(min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)';
+
 export const HorizontalProjectGallery: React.FC<HorizontalProjectGalleryProps> = ({ projects }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [isDesktopPinned, setIsDesktopPinned] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia(DESKTOP_PIN_QUERY).matches;
+  });
 
   // Categories
   const categories = useMemo(() => {
@@ -32,71 +38,62 @@ export const HorizontalProjectGallery: React.FC<HorizontalProjectGalleryProps> =
   }, [projects, selectedCategory]);
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia(DESKTOP_PIN_QUERY);
+    const sync = () => setIsDesktopPinned(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
-    const isDesktop = window.innerWidth >= 1024;
-    const track = trackRef.current;
-    const container = containerRef.current;
-    if (!isDesktop || !track || !container || filteredProjects.length <= 1) return;
+  useEffect(() => {
+    if (!isDesktopPinned || filteredProjects.length <= 1) return;
 
-    const ctx = gsap.context(() => {
-      const scrollWidth = track.scrollWidth;
-      const clientWidth = track.clientWidth;
-      const xDistance = scrollWidth - clientWidth + 120;
+    const mm = gsap.matchMedia();
+    mm.add(DESKTOP_PIN_QUERY, () => {
+      const track = trackRef.current;
+      const container = containerRef.current;
+      if (!track || !container) return;
 
-      if (xDistance > 0) {
-        gsap.to(track, {
-          x: -xDistance,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: container,
-            start: 'top top',
-            end: () => `+=${xDistance * 1.2}`,
-            pin: true,
-            scrub: 1,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-      }
-    }, container);
+      const getDistance = () => Math.max(0, track.scrollWidth - track.clientWidth + 120);
+      if (getDistance() <= 0) return;
 
-    return () => ctx.revert();
-  }, [filteredProjects]);
+      gsap.to(track, {
+        x: () => -getDistance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: container,
+          start: 'top top',
+          end: () => `+=${Math.max(getDistance() * 1.2, 400)}`,
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+    });
+
+    return () => mm.revert();
+  }, [isDesktopPinned, filteredProjects]);
+
+  const useHorizontalTrack = isDesktopPinned && filteredProjects.length > 1;
 
   return (
     <section
       ref={containerRef}
       id="projects"
-      className="relative bg-[#08090B] text-white border-t border-[#292D33] overflow-hidden"
+      className="relative bg-[#08090B] text-white border-t border-[#292D33] overflow-x-clip"
     >
-      <div className="w-full min-h-screen flex flex-col justify-between py-16 md:py-24 px-6 md:px-12 lg:px-16">
+      <div className="w-full lg:min-h-screen flex flex-col justify-between py-20 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16">
         
         {/* Top Header & Filtering */}
         <div className="max-w-7xl w-full mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#292D33]">
-          <div>
+          <div className="w-full md:w-auto">
             <div className="flex items-center gap-2 font-mono text-xs text-[#D7DCE2] uppercase tracking-technical mb-2 font-medium">
-              <FolderGit2 className="w-3.5 h-3.5 text-white" />
+              <FolderGit2 className="w-3.5 h-3.5 text-white shrink-0" />
               <span>Project Archive</span>
             </div>
-            <h2 className="relative w-full max-w-2xl">
-              <span className="sr-only">Selected Engineering Builds</span>
-              <div className="w-full h-14 sm:h-20">
-                <TechText
-                  text="Selected Engineering Builds"
-                  fontSize={52}
-                  fontWeight={700}
-                  fontFamily='"Space Grotesk", sans-serif'
-                  color="#FFFFFF"
-                  accentColor="#D7DCE2"
-                  align="left"
-                  reach={130}
-                  labels={false}
-                  clickKick={true}
-                  className="w-full h-full"
-                />
-              </div>
-            </h2>
+            <ResponsiveHeading text="Selected Engineering Builds" fontSize={52} />
             <p className="font-sans text-[#9299A3] text-base mt-2 max-w-xl">
               Physical microcontrollers, firmware, and backend software developed to solve real challenges.
             </p>
@@ -105,7 +102,7 @@ export const HorizontalProjectGallery: React.FC<HorizontalProjectGalleryProps> =
           {/* Category Filter Pills */}
           {categories.length > 1 && (
             <div className="flex flex-wrap items-center gap-2">
-              <Filter className="w-3.5 h-3.5 text-[#9299A3] mr-1" />
+              <Filter className="w-3.5 h-3.5 text-[#9299A3] mr-1 shrink-0" />
               {categories.map((cat) => (
                 <LiquidActionButton
                   key={cat}
@@ -114,7 +111,7 @@ export const HorizontalProjectGallery: React.FC<HorizontalProjectGalleryProps> =
                   intensity={selectedCategory === cat ? 5 : 3}
                   thickness={1}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`font-mono text-xs uppercase tracking-technical ${
+                  className={`min-h-[44px] sm:min-h-[36px] font-mono text-xs uppercase tracking-technical ${
                     selectedCategory === cat
                       ? 'text-white font-semibold'
                       : 'text-[#9299A3] hover:text-white'
@@ -141,11 +138,15 @@ export const HorizontalProjectGallery: React.FC<HorizontalProjectGalleryProps> =
             </p>
           </div>
         ) : (
-          /* Horizontal Gallery Track */
-          <div className="w-full my-auto py-8">
+          /* Responsive vertical/grid flow on mobile/tablet/reduced-motion; horizontal GSAP track on pinned desktop */
+          <div className="w-full max-w-7xl mx-auto lg:max-w-none my-auto py-8">
             <div
               ref={trackRef}
-              className="flex gap-8 items-stretch overflow-x-auto lg:overflow-visible pb-6 lg:pb-0 scrollbar-none"
+              className={
+                useHorizontalTrack
+                  ? 'flex gap-8 items-stretch overflow-visible'
+                  : 'grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch'
+              }
             >
               {filteredProjects.map((project, index) => {
                 const isWide = index % 3 === 0;
@@ -153,15 +154,15 @@ export const HorizontalProjectGallery: React.FC<HorizontalProjectGalleryProps> =
                 return (
                   <div
                     key={project.id}
-                    className={`shrink-0 flex flex-col justify-between rounded-sm border border-[#292D33] bg-[#12151A] p-6 md:p-8 transition-all duration-300 hover:border-[#D7DCE2] group relative ${
-                      isWide
-                        ? 'w-[85vw] sm:w-[480px] lg:w-[560px]'
-                        : 'w-[85vw] sm:w-[380px] lg:w-[440px]'
+                    className={`flex flex-col justify-between rounded-sm border border-[#292D33] bg-[#12151A] p-5 sm:p-6 md:p-8 transition-all duration-300 hover:border-[#D7DCE2] group relative ${
+                      useHorizontalTrack
+                        ? `shrink-0 ${isWide ? 'lg:w-[560px]' : 'lg:w-[440px]'}`
+                        : 'w-full'
                     }`}
                   >
                     {/* Top Meta info */}
                     <div>
-                      <div className="flex items-center justify-between font-mono text-xs text-[#9299A3] mb-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#9299A3] mb-4">
                         <span className="text-[#D7DCE2]">0{index + 1} // {project.category}</span>
                         {project.project_date && <span>{formatDate(project.project_date)}</span>}
                       </div>
@@ -174,8 +175,8 @@ export const HorizontalProjectGallery: React.FC<HorizontalProjectGalleryProps> =
                       )}
 
                       {/* Title */}
-                      <Link to={`/project/${project.slug}`}>
-                        <h3 className="font-display text-2xl sm:text-3xl font-bold text-white group-hover:text-[#D7DCE2] transition-colors flex items-start justify-between gap-2">
+                      <Link to={`/project/${project.slug}`} className="block py-1">
+                        <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-white group-hover:text-[#D7DCE2] transition-colors flex items-start justify-between gap-2">
                           <span>{project.title}</span>
                           <ArrowUpRight className="w-6 h-6 shrink-0 opacity-40 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all text-white" />
                         </h3>
@@ -202,14 +203,14 @@ export const HorizontalProjectGallery: React.FC<HorizontalProjectGalleryProps> =
                         </div>
                       )}
 
-                      <div className="flex items-center justify-between pt-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                         <LiquidActionLink
                           to={`/project/${project.slug}`}
                           size="sm"
                           variant="clear"
                           intensity={4}
                           thickness={1}
-                          className="font-mono text-xs text-white hover:text-[#D7DCE2] font-medium"
+                          className="min-h-[44px] sm:min-h-[36px] font-mono text-xs text-white hover:text-[#D7DCE2] font-medium"
                         >
                           <span className="flex items-center gap-1.5">
                             <span>Explore Project</span>
@@ -228,6 +229,7 @@ export const HorizontalProjectGallery: React.FC<HorizontalProjectGalleryProps> =
                               intensity={4}
                               thickness={1}
                               icon={<Github className="w-3.5 h-3.5 text-[#D7DCE2]" />}
+                              className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px]"
                               aria-label={`GitHub repo for ${project.title}`}
                             />
                           )}
@@ -241,6 +243,7 @@ export const HorizontalProjectGallery: React.FC<HorizontalProjectGalleryProps> =
                               intensity={4}
                               thickness={1}
                               icon={<ExternalLink className="w-3.5 h-3.5 text-white" />}
+                              className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px]"
                               aria-label={`Live demo for ${project.title}`}
                             />
                           )}
@@ -255,10 +258,12 @@ export const HorizontalProjectGallery: React.FC<HorizontalProjectGalleryProps> =
         )}
 
         {/* Bottom hint for horizontal scroll */}
-        <div className="hidden lg:flex items-center justify-between font-mono text-xs text-[#9299A3] pt-4 border-t border-[#292D33]">
-          <span>CURATED ENGINEERING JOURNAL</span>
-          <span className="text-white">Scroll down to slide horizontally →</span>
-        </div>
+        {useHorizontalTrack && (
+          <div className="hidden lg:flex items-center justify-between font-mono text-xs text-[#9299A3] pt-4 border-t border-[#292D33]">
+            <span>CURATED ENGINEERING JOURNAL</span>
+            <span className="text-white">Scroll down to slide horizontally →</span>
+          </div>
+        )}
 
       </div>
     </section>

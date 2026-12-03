@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { gsap, ScrollTrigger, prefersReducedMotion } from './gsapSetup';
+import { gsap, ScrollTrigger } from './gsapSetup';
 import { FoleContent } from '@/types';
 import { BookOpen, Users, Cpu, Share2 } from 'lucide-react';
-import TechText from '@/components/TechText';
+import { ResponsiveHeading } from '@/components/ResponsiveHeading';
 
 interface PinnedFoleStoryProps {
   content: FoleContent;
@@ -18,16 +18,12 @@ export const PinnedFoleStory: React.FC<PinnedFoleStoryProps> = ({ content }) => 
   const stages = content.narrative_stages || [];
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (stages.length === 0) return;
 
-    // Only apply desktop pin if viewport width is at least 1024px
-    const isDesktop = window.innerWidth >= 1024;
-    if (!isDesktop) return;
-
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)', () => {
       const totalSteps = stages.length;
 
-      // Pin the container for totalSteps * 100vh
       ScrollTrigger.create({
         trigger: containerRef.current,
         start: 'top top',
@@ -35,6 +31,7 @@ export const PinnedFoleStory: React.FC<PinnedFoleStoryProps> = ({ content }) => 
         pin: pinSectionRef.current,
         anticipatePin: 1,
         scrub: 0.5,
+        invalidateOnRefresh: true,
         onUpdate: (self) => {
           const step = Math.min(
             Math.floor(self.progress * totalSteps),
@@ -43,24 +40,24 @@ export const PinnedFoleStory: React.FC<PinnedFoleStoryProps> = ({ content }) => 
           setActiveStepIndex(step);
         },
       });
-    }, containerRef);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, [stages.length]);
 
   return (
     <section
       ref={containerRef}
       id="fole"
-      className="relative bg-[#08090B] text-white border-t border-[#292D33]"
+      className="relative bg-[#08090B] text-white border-t border-[#292D33] overflow-x-clip"
     >
       {/* Pinned Viewport Container for Desktop, Natural flow for mobile */}
       <div
         ref={pinSectionRef}
-        className="w-full min-h-screen flex flex-col justify-between py-16 md:py-24 px-6 md:px-12 lg:px-20 relative overflow-hidden"
+        className="w-full lg:min-h-screen flex flex-col justify-between py-20 md:py-24 px-4 sm:px-6 md:px-12 lg:px-20 relative"
       >
         {/* Subtle background ambient graphic */}
-        <div className="pointer-events-none absolute inset-0 opacity-5 flex items-center justify-center">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-5 flex items-center justify-center">
           <span className="font-display text-[22vw] font-black text-white select-none tracking-tighter">
             FOLE
           </span>
@@ -68,34 +65,21 @@ export const PinnedFoleStory: React.FC<PinnedFoleStoryProps> = ({ content }) => 
 
         {/* Section Header */}
         <div className="relative z-10 max-w-4xl">
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
             <span className="font-mono text-xs uppercase tracking-technical text-white font-medium">
-              Community & Learning Archive
+              Community &amp; Learning Archive
             </span>
             <span className="w-8 h-px bg-white/40" />
             <span className="font-mono text-xs text-[#9299A3]">CEV Chapter</span>
           </div>
 
-          <h2 className="relative w-full max-w-2xl">
-            <span className="sr-only">{content.title}</span>
-            <div className="w-full h-14 sm:h-20">
-              <TechText
-                text={content.title || "Free Open Learning & Education"}
-                fontSize={52}
-                fontWeight={700}
-                fontFamily='"Space Grotesk", sans-serif'
-                color="#FFFFFF"
-                accentColor="#D7DCE2"
-                align="left"
-                reach={130}
-                labels={false}
-                clickKick={true}
-                className="w-full h-full"
-              />
-            </div>
-          </h2>
+          <ResponsiveHeading
+            text={content.title || "Free Open Learning & Education"}
+            fontSize={52}
+            maxWidthClass="max-w-2xl"
+          />
 
-          <p className="font-sans text-lg sm:text-xl text-[#9299A3] font-light mt-3 max-w-2xl">
+          <p className="font-sans text-base sm:text-xl text-[#9299A3] font-light mt-3 max-w-2xl">
             {content.tagline}
           </p>
         </div>

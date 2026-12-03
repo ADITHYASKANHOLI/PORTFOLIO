@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ContactContent, SocialLink } from '@/types';
 import { Mail, ArrowUpRight, Github, Linkedin, Instagram, Copy, Check, Send } from 'lucide-react';
 import { LiquidActionButton, LiquidActionLink, LiquidGlassPanel } from '@/components/ui';
-import TechText from '@/components/TechText';
+import { ResponsiveHeading } from '@/components/ResponsiveHeading';
 
 interface ContactSectionProps {
   content: ContactContent;
@@ -31,53 +31,40 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ content, socials
   return (
     <section
       id="contact"
-      className="relative w-full py-28 md:py-36 bg-[#08090B] text-white border-t border-[#292D33] overflow-hidden"
+      className="relative w-full py-20 sm:py-28 md:py-36 bg-[#08090B] text-white border-t border-[#292D33] overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-16">
         
         {/* Header */}
         <div className="flex items-center gap-2 font-mono text-xs text-[#D7DCE2] uppercase tracking-technical mb-4 font-medium">
-          <Mail className="w-3.5 h-3.5 text-white" />
-          <span>Direct Inquiries & Collaboration</span>
+          <Mail className="w-3.5 h-3.5 text-white shrink-0" />
+          <span>Direct Inquiries &amp; Collaboration</span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           
           {/* Main Inquiry Column (7 cols) */}
-          <div className="lg:col-span-7 space-y-8">
-            <h2 className="relative w-full max-w-xl">
-              <span className="sr-only">{content.headline || "Let's start a conversation."}</span>
-              <div className="w-full h-14 sm:h-20">
-                <TechText
-                  text={content.headline || "Let's start a conversation."}
-                  fontSize={52}
-                  fontWeight={700}
-                  fontFamily='"Space Grotesk", sans-serif'
-                  color="#FFFFFF"
-                  accentColor="#D7DCE2"
-                  align="left"
-                  reach={130}
-                  labels={false}
-                  clickKick={true}
-                  className="w-full h-full"
-                />
-              </div>
-            </h2>
+          <div className="lg:col-span-7 space-y-6 sm:space-y-8 min-w-0">
+            <ResponsiveHeading
+              text={content.headline || "Let's start a conversation."}
+              fontSize={52}
+              maxWidthClass="max-w-xl"
+            />
 
-            <p className="font-sans text-[#9299A3] text-lg sm:text-xl font-light leading-relaxed max-w-xl">
+            <p className="font-sans text-[#9299A3] text-base sm:text-xl font-light leading-relaxed max-w-xl">
               {content.subheading || "Whether you want to discuss embedded systems, collaborate on an open-source project, talk about FOLE, or share ideas."}
             </p>
 
             {/* Email Contact Box */}
-            <div className="p-6 rounded-sm bg-[#12151A] border border-[#292D33] max-w-lg space-y-4">
+            <div className="p-5 sm:p-6 rounded-sm bg-[#12151A] border border-[#292D33] max-w-lg space-y-4">
               <span className="font-mono text-xs text-[#9299A3] uppercase tracking-technical block">
                 Primary Contact Channel
               </span>
 
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <a
                   href={`mailto:${email}`}
-                  className="font-display text-lg sm:text-xl font-semibold text-white hover:text-[#D7DCE2] transition-colors truncate"
+                  className="font-display text-base sm:text-xl font-semibold text-white hover:text-[#D7DCE2] transition-colors min-w-0 break-all sm:truncate"
                 >
                   {email}
                 </a>
@@ -89,7 +76,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ content, socials
                   thickness={1}
                   onClick={copyEmail}
                   aria-label="Copy email address"
-                  className="font-mono text-xs text-[#D7DCE2] shrink-0"
+                  className="min-h-[44px] min-w-[44px] font-mono text-xs text-[#D7DCE2] shrink-0"
                 >
                   <span className="flex items-center gap-1.5">
                     {copied ? (
@@ -116,7 +103,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ content, socials
                   thickness={2}
                   shimmer
                   icon={<Send className="w-3.5 h-3.5" />}
-                  className="font-mono text-xs font-semibold tracking-technical uppercase text-white shadow-2xl"
+                  className="w-full sm:w-auto min-h-[48px] justify-center font-mono text-xs font-semibold tracking-technical uppercase text-white shadow-2xl"
                 >
                   Send Direct Email
                 </LiquidActionLink>
@@ -131,14 +118,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ content, socials
           </div>
 
           {/* Social Links & Location Details (5 cols) */}
-          <div className="lg:col-span-5 space-y-8">
+          <div className="lg:col-span-5 space-y-8 min-w-0">
             <LiquidGlassPanel
               variant="clear"
               intensity={4}
               thickness={1}
               radius="16px"
-              padding="28px"
-              className="border border-[#292D33] space-y-6"
+              padding="0"
+              className="p-5 sm:p-7 border border-[#292D33] space-y-6"
             >
               <span className="font-mono text-xs text-[#D7DCE2] uppercase tracking-technical block font-medium">
                 Verified Profiles

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ArrowUp } from 'lucide-react';
 import CircularText from '@/components/CircularText';
 import { LiquidActionButton } from '@/components/ui';
+import { smoothScrollToTop } from '@/lib/utils';
 
 export const BackToTop: React.FC = () => {
   const [visible, setVisible] = useState(false);
@@ -30,10 +31,8 @@ export const BackToTop: React.FC = () => {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    smoothScrollToTop(0, reduced ? 'auto' : 'smooth');
   };
 
   if (!visible) return null;

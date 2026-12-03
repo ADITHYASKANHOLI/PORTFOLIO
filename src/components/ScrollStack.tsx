@@ -1,6 +1,6 @@
 'use client';
 
-import { Children, Fragment, isValidElement, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { Children, Fragment, isValidElement, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import './ScrollStack.css';
 
 export interface ScrollStackItemProps {
@@ -96,6 +96,19 @@ const ScrollStack = ({
   const settingsRef = useRef<StackSettings | null>(null);
   const scheduleRef = useRef<(() => void) | null>(null);
   const items = Children.toArray(children);
+  const [disableStacking, setDisableStacking] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(max-width: 1023px), (max-height: 680px), (prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(max-width: 1023px), (max-height: 680px), (prefers-reduced-motion: reduce)');
+    const sync = () => setDisableStacking(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   useLayoutEffect(() => {
     settingsRef.current = {
@@ -121,6 +134,22 @@ const ScrollStack = ({
     const inner = innerRef.current;
     const end = endRef.current;
     if (!root || !inner || !end) return undefined;
+
+    if (disableStacking) {
+      inner.style.paddingTop = '';
+      end.style.height = '0px';
+      const slots = (Array.from(inner.children) as HTMLElement[]).filter(child =>
+        child.hasAttribute('data-stack-slot')
+      );
+      slots.forEach(slot => {
+        const card = slot.firstElementChild as HTMLElement | null;
+        if (!card) return;
+        card.style.transform = '';
+        card.style.filter = '';
+        card.style.removeProperty('--scroll-stack-dim');
+      });
+      return undefined;
+    }
 
     const windowed = useWindowScroll;
     const target = windowed ? window : root;
@@ -343,7 +372,26 @@ const ScrollStack = ({
       window.removeEventListener('resize', schedule);
       scheduleRef.current = null;
     };
-  }, [useWindowScroll]);
+  }, [useWindowScroll, disableStacking]);
+
+  if (disableStacking) {
+    return (
+      <div ref={rootRef} className={`scroll-stack scroll-stack--flat ${className}`.trim()}>
+        <div ref={innerRef} className="scroll-stack__inner scroll-stack__inner--flat">
+          {items.map((child, index) => (
+            <div
+              key={isValidElement(child) ? (child.key ?? index) : index}
+              data-stack-slot=""
+              className="scroll-stack__slot scroll-stack__slot--flat"
+            >
+              {child}
+            </div>
+          ))}
+          <div ref={endRef} className="scroll-stack__end" aria-hidden="true" />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

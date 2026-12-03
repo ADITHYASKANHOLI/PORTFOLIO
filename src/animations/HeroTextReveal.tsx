@@ -49,15 +49,18 @@ export const HeroTextReveal: React.FC<HeroTextRevealProps> = ({
   }, [line1, line2]);
 
   return (
-    <div ref={containerRef} className={`space-y-4 ${className}`}>
-      {/* Line 1 with TechText & Accessible Heading */}
+    <div ref={containerRef} className={`space-y-3 sm:space-y-4 ${className}`}>
+      {/* Line 1 with mobile-readable wrapping typography and sm+ TechText */}
       <div className="overflow-hidden">
         <h1
           ref={line1Ref}
           className="relative w-full max-w-4xl"
         >
-          <span className="sr-only">{line1}</span>
-          <div className="w-full h-16 sm:h-20 md:h-24 lg:h-28">
+          <span className="block sm:hidden font-display text-[2.25rem] leading-[1.06] font-bold tracking-tight text-white">
+            {line1}
+          </span>
+          <span className="hidden sm:inline sm:sr-only">{line1}</span>
+          <div className="hidden sm:block w-full h-20 md:h-24 lg:h-28" aria-hidden="true">
             <TechText
               text={line1}
               fontSize={86}
@@ -77,14 +80,17 @@ export const HeroTextReveal: React.FC<HeroTextRevealProps> = ({
         </h1>
       </div>
 
-      {/* Line 2 with TechText & Accessible Heading */}
+      {/* Line 2 with mobile-readable wrapping typography and sm+ TechText */}
       <div className="overflow-hidden">
         <h1
           ref={line2Ref}
           className="relative w-full max-w-4xl"
         >
-          <span className="sr-only">{line2}</span>
-          <div className="w-full h-16 sm:h-20 md:h-24 lg:h-28">
+          <span className="block sm:hidden font-display text-[2.25rem] leading-[1.06] font-bold tracking-tight text-[#D7DCE2]">
+            {line2}
+          </span>
+          <span className="hidden sm:inline sm:sr-only">{line2}</span>
+          <div className="hidden sm:block w-full h-20 md:h-24 lg:h-28" aria-hidden="true">
             <TechText
               text={line2}
               fontSize={86}
@@ -106,7 +112,7 @@ export const HeroTextReveal: React.FC<HeroTextRevealProps> = ({
 
       <p
         ref={subRef}
-        className="font-sans text-lg sm:text-xl md:text-2xl text-steel max-w-2xl font-light leading-editorial pt-2"
+        className="font-sans text-base sm:text-xl md:text-2xl text-[#D7DCE2]/90 max-w-2xl font-light leading-editorial pt-2"
       >
         {subheading}
       </p>

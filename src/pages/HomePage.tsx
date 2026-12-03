@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useSmoothScroll } from '@/animations/useSmoothScroll';
+import { ScrollTrigger, prefersReducedMotion } from '@/animations/gsapSetup';
+import { scrollToSection } from '@/lib/utils';
 import { fetchAllSiteContent, fetchProjects, fetchSkills, fetchSocialLinks } from '@/lib/data/api';
 import { SiteContentMap, Project, Skill, SocialLink } from '@/types';
 import { INITIAL_SITE_CONTENT, INITIAL_PROJECTS, INITIAL_SKILLS, INITIAL_SOCIALS } from '@/lib/data/initialData';
@@ -20,12 +23,40 @@ import { BackToTop } from '@/animations/BackToTop';
 export const HomePage: React.FC = () => {
   // Activate Lenis smooth scrolling for public portfolio
   useSmoothScroll(true);
+  const location = useLocation();
 
   const [siteContent, setSiteContent] = useState<SiteContentMap>(INITIAL_SITE_CONTENT);
   const [projects, setProjects] = useState<Project[]>(INITIAL_PROJECTS);
   const [skills, setSkills] = useState<Skill[]>(INITIAL_SKILLS);
   const [socials, setSocials] = useState<SocialLink[]>(INITIAL_SOCIALS);
   const [, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const hashId = location.hash ? location.hash.replace(/^#/, '') : '';
+    const behavior: ScrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth';
+
+    if (!hashId) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+
+    let attempts = 0;
+    let timer = 0;
+
+    const tryScroll = () => {
+      ScrollTrigger.refresh();
+      if (scrollToSection(hashId, behavior)) {
+        return;
+      }
+      attempts += 1;
+      if (attempts < 12) {
+        timer = window.setTimeout(tryScroll, 80);
+      }
+    };
+
+    timer = window.setTimeout(tryScroll, 140);
+    return () => window.clearTimeout(timer);
+  }, [location.hash]);
 
   useEffect(() => {
     let mounted = true;
