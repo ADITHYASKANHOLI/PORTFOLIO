@@ -12,7 +12,7 @@ interface ContactSectionProps {
 export const ContactSection: React.FC<ContactSectionProps> = ({ content, socials }) => {
   const [copied, setCopied] = useState(false);
 
-  const email = content.email || 'adithya@example.com';
+  const email = content.email || 'kanholiadithya@gmail.com';
 
   const copyEmail = () => {
     navigator.clipboard.writeText(email);
@@ -25,6 +25,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ content, socials
     if (lower.includes('git')) return Github;
     if (lower.includes('link')) return Linkedin;
     if (lower.includes('insta')) return Instagram;
+    if (lower.includes('mail')) return Mail;
     return ArrowUpRight;
   };
 
@@ -138,12 +139,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ content, socials
                     .sort((a, b) => a.display_order - b.display_order)
                     .map((s) => {
                       const Icon = getSocialIcon(s.platform);
+                      const isMailto = s.url.startsWith('mailto:');
                       return (
                         <LiquidActionLink
                           key={s.id}
                           href={s.url}
-                          target="_blank"
-                          rel="noreferrer"
+                          target={isMailto ? undefined : '_blank'}
+                          rel={isMailto ? undefined : 'noreferrer'}
                           variant="clear"
                           size="md"
                           intensity={3}

@@ -115,7 +115,7 @@ insert into public.site_content (section_key, content) values
   '{
     "headline": "Let’s start a conversation.",
     "subheading": "Whether you want to discuss embedded systems, collaborate on an open-source project, talk about FOLE, or share ideas.",
-    "email": "adithya@example.com",
+    "email": "kanholiadithya@gmail.com",
     "note": "Email and social links are editable in the admin dashboard."
   }'::jsonb
 ),
@@ -154,12 +154,12 @@ insert into public.skills (name, category, display_order) values
 ('Technical Documentation', 'Teaching and Learning', 16)
 on conflict do nothing;
 
--- Initial Social Links (with editable place-holders)
+-- Initial Social Links
 insert into public.social_links (platform, url, display_order, enabled) values
-('GitHub', 'https://github.com', 1, true),
-('LinkedIn', 'https://linkedin.com', 2, true),
+('GitHub', 'https://github.com/ADITHYASKANHOLI', 1, true),
+('LinkedIn', 'https://www.linkedin.com/in/adithyaskanholi/', 2, true),
 ('Instagram', 'https://instagram.com', 3, true),
-('Email', 'mailto:adithya@example.com', 4, true)
+('Email', 'mailto:kanholiadithya@gmail.com', 4, true)
 on conflict do nothing;
 
 -- Initial Sample Projects (authentic, realistic engineering projects)

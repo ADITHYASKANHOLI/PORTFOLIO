@@ -109,17 +109,20 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ content, socials }
             <div className="flex flex-wrap md:justify-end gap-x-4 sm:gap-x-6 gap-y-1">
               {socials
                 .filter((s) => s.enabled)
-                .map((s) => (
-                  <a
-                    key={s.id}
-                    href={s.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="min-h-[44px] inline-flex items-center hover:text-white transition-colors uppercase"
-                  >
-                    {s.platform}
-                  </a>
-                ))}
+                .map((s) => {
+                  const isMailto = s.url.startsWith('mailto:');
+                  return (
+                    <a
+                      key={s.id}
+                      href={s.url}
+                      target={isMailto ? undefined : '_blank'}
+                      rel={isMailto ? undefined : 'noreferrer'}
+                      className="min-h-[44px] inline-flex items-center hover:text-white transition-colors uppercase"
+                    >
+                      {s.platform}
+                    </a>
+                  );
+                })}
             </div>
           </div>
         </div>

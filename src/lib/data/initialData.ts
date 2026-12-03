@@ -192,7 +192,7 @@ export const INITIAL_SITE_CONTENT: SiteContentMap = {
   contact: {
     headline: "Let’s start a conversation.",
     subheading: "Whether you’re interested in embedded systems, peer education, collaborative open-source, or talking about FOLE.",
-    email: "adithya@example.com",
+    email: "kanholiadithya@gmail.com",
     note: "All contact details and social links can be updated directly from the admin panel."
   },
   footer: {
@@ -223,10 +223,10 @@ export const INITIAL_SKILLS: Skill[] = [
 ];
 
 export const INITIAL_SOCIALS: SocialLink[] = [
-  { id: '1', platform: 'GitHub', url: 'https://github.com', display_order: 1, enabled: true },
-  { id: '2', platform: 'LinkedIn', url: 'https://linkedin.com', display_order: 2, enabled: true },
+  { id: '1', platform: 'GitHub', url: 'https://github.com/ADITHYASKANHOLI', display_order: 1, enabled: true },
+  { id: '2', platform: 'LinkedIn', url: 'https://www.linkedin.com/in/adithyaskanholi/', display_order: 2, enabled: true },
   { id: '3', platform: 'Instagram', url: 'https://instagram.com', display_order: 3, enabled: true },
-  { id: '4', platform: 'Email', url: 'mailto:adithya@example.com', display_order: 4, enabled: true },
+  { id: '4', platform: 'Email', url: 'mailto:kanholiadithya@gmail.com', display_order: 4, enabled: true },
 ];
 
 export const INITIAL_PROJECTS: Project[] = [
